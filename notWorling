@@ -1,0 +1,20 @@
+admin setting
+1. http://localhost:3000/admin/logs
+2. http://localhost:3000/admin/notifications
+3. http://localhost:3000/admin/seo
+
+manage categories
+
+4. http://localhost:3000/admin/categories
+5. http://localhost:3000/admin/tags
+6. http://localhost:3000/admin/featured
+
+
+7. http://localhost:3000/admin/timelines/new
+8. http://localhost:3000/admin/timelines
+9. http://localhost:3000/admin/create
+
+10. http://localhost:3000/admin/analytics/traffic
+11. http://localhost:3000/admin/analytics/traffic
+
+make sure have multiple export option as pdf json csv excel 

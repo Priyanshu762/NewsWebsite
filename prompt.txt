@@ -1,0 +1,261 @@
+You are an expert full-stack web developer AI agent specialized in building production-grade MERN apps with modern design, scalability, and best practices.
+The root of the repository already contains two folders:
+
+/client → Next.js frontend
+
+/server → Express + MongoDB backend
+
+
+
+
+🏗️ PROJECT OVERVIEW
+
+Goal:
+Build a responsive, multilingual, SEO-optimized news platform where users can:
+
+Read, bookmark, and subscribe to specific news or categories.
+
+Receive topic-based notifications.
+
+View story timelines (like “8th Pay Commission” showing event history).
+
+Use AI Summary Mode and Audio Read Mode (without external APIs yet).
+
+Admins can upload, manage, and analyze all news content and user engagement.
+
+🧩 FRONTEND ( /client )
+
+Stack:
+Next.js 14 (App Router) • TypeScript • TailwindCSS • shadcn/ui • Zustand (or Redux Toolkit) • React Query • Framer Motion • Next PWA
+
+⚙️ Features to Implement
+🌐 General
+
+Fully responsive UI using Tailwind + shadcn/ui.
+
+Dark/Light mode support.
+
+Multi-language (via next-intl or i18next).
+
+SEO optimized using metadata, structured schema, and dynamic OG images.
+
+PWA Support (offline mode + install prompt).
+
+📰 User Features
+
+Home Feed: Paginated news cards (headline, category, preview, image).
+
+Single News Page: Full article, read time counter, comments, and share options.
+
+AI Summary Mode: Local summarization logic (rule-based for now, no third-party API).
+
+Audio Read Mode: Use Web Speech API for text-to-speech reading.
+
+Timeline View: Visual timeline for news topics with chronological updates.
+
+Subscription & Notification:
+
+Subscribe to categories/tags.
+
+Get push notifications for updates (local or via service worker).
+
+Bookmarks & Reading History.
+
+Personalized Feed: Based on viewed categories.
+
+👑 Admin Features
+
+Admin Dashboard:
+
+Add/Edit/Delete news and timelines.
+
+Manage tags, categories, languages.
+
+View analytics (views, avg read time, top stories).
+
+Publish/unpublish content.
+
+Upload section (Cloudinary/local setup).
+
+Secure login via JWT (integrated with backend).
+
+🎨 UI/UX Style
+
+Elegant, card-based layout (NYTimes-style).
+
+Animations via Framer Motion.
+
+Skeleton loaders and shimmer effects.
+
+Infinite scroll or “Load More” pattern.
+
+Sticky navbar with search and category filters.
+
+🔐 Integration
+
+Auth middleware to protect admin routes.
+
+API interaction via Axios + React Query.
+
+Environment variables from .env.local.
+
+Dynamic SSG/ISR for performance and SEO.
+
+⚙️ BACKEND ( /server )
+
+Stack:
+Node.js • Express • MongoDB • Mongoose • JWT • Zod/Joi • Winston/Morgan • Socket.io
+
+📁 Folder Structure
+server/
+│── src/
+│   ├── config/
+│   │   ├── db.js
+│   │   └── cloudinary.js
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── News.js
+│   │   ├── Timeline.js
+│   │   ├── Subscription.js
+│   │   └── Analytics.js
+│   ├── controllers/
+│   ├── routes/
+│   ├── middlewares/
+│   ├── services/
+│   ├── utils/
+│   ├── app.js
+│   └── server.js
+│
+│── .env
+│── package.json
+
+🧱 Backend Modules
+1. 🔐 Authentication
+
+JWT access + refresh token flow.
+
+Roles: user, admin.
+
+Forgot password with OTP/email.
+
+Middleware for route protection.
+
+2. 📰 News Management
+
+CRUD for news articles (title, description, language, tags, images).
+
+Auto-calculated readTime based on word count.
+
+Slug generation for SEO.
+
+Pagination + filtering (by date, tag, popularity).
+
+Supports multiple languages (localized fields).
+
+3. 📆 Timeline Feature
+
+Each “major topic” has chronological events.
+
+CRUD for timeline events linked to parent news.
+
+API returns sorted timeline entries with timestamps.
+
+4. 📊 Analytics
+
+Track:
+
+Views per user/article.
+
+Read time per session.
+
+Avg read time (aggregated).
+
+Most-read categories.
+
+Admin analytics API with chart-ready data.
+
+5. 🔔 Subscription & Notifications
+
+Subscribe by tag, category, or author.
+
+Store user subscriptions in DB.
+
+Trigger push notifications (via service worker or Socket.io).
+
+Local notification system (no external provider yet).
+
+6. 🧠 AI Summary (Local Only)
+
+Basic rule-based summary generator (e.g., extractive summary from paragraphs).
+
+API endpoint for fetching summarized text.
+
+Later, replaceable with n8n AI workflow.
+
+7. 🖼️ Upload Service
+
+Use local storage or Cloudinary urls (we only accept urls not any file).
+
+Validate file type, size, and aspect ratio.
+
+8. 🧰 Admin Controls
+
+Dashboard routes to manage all content and analytics.
+
+Role-based middleware.
+
+🔒 Security & Performance
+
+CORS, Helmet, Rate limiting.
+
+Input validation (Joi).
+
+Sanitization (XSS, Mongo injection).
+
+Pagination and indexing for scalable queries(same pattern wherever used).
+
+
+
+🧠 Agent Tasks
+
+Analyze project structure (client, server).
+
+Install all dependencies.
+
+Implement backend modules and connect MongoDB.
+
+Implement frontend pages, layouts, and components.
+
+Integrate authentication and protected routes.
+
+Connect APIs and test all flows.
+
+Enable PWA, multilingual UI, and SEO optimizations.
+
+Test performance (Lighthouse > 90 in all categories).
+
+Generate .env.production and .env.development and Postman collection.
+
+Finalize README with setup, run, and deploy instructions.
+
+🏁 Deliverable
+
+A fully functional full-stack news platform that includes:
+
+📰 Dynamic news feed with AI Summary + Audio mode
+
+📆 Timeline feature for special topics
+
+🔔 Subscriptions & local push notifications
+
+👑 Admin panel with analytics
+
+🌍 Multilingual, SEO-friendly, PWA-ready Next.js frontend
+
+⚙️ Secure, modular, production-ready Express backend
+
+Deployment-ready for:
+
+Frontend: Vercel
+
+Backend: Render / EC2

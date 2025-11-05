@@ -1,0 +1,226 @@
+{
+  "info": {
+    "name": "NewsHub API",
+    "_postman_id": "newswebsite-api",
+    "description": "Complete API collection for NewsHub platform (generated/updated to include all routes)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"user\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"]}
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"},
+            "url": {"raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"]}
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/auth/refresh", "host": ["{{baseUrl}}"], "path": ["auth", "refresh"]}
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"email\": \"john@example.com\"\n}"},
+            "url": {"raw": "{{baseUrl}}/auth/forgot-password", "host": ["{{baseUrl}}"], "path": ["auth", "forgot-password"]}
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"password\": \"newPassword123\"\n}"},
+            "url": {"raw": "{{baseUrl}}/auth/reset-password/:token", "host": ["{{baseUrl}}"], "path": ["auth", "reset-password", ":token"], "variable": [{"key": "token", "value": "reset_token_here"}]}
+          }
+        },
+        {
+          "name": "Get Me",
+          "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"]}}
+        },
+        {"name": "Logout", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/auth/logout", "host": ["{{baseUrl}}"], "path": ["auth", "logout"]}}}
+      ]
+    },
+    {
+      "name": "News",
+      "item": [
+        {"name": "Get All News", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/news?page=1&limit=10&category=technology", "host": ["{{baseUrl}}"], "path": ["news"], "query": [{"key": "page", "value": "1"}, {"key": "limit", "value": "10"}, {"key": "category", "value": "technology"}]}}},
+        {"name": "Get Featured News", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/news/featured", "host": ["{{baseUrl}}"], "path": ["news", "featured"]}}},
+        {"name": "Get Personalized Feed (User)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/news/personalized", "host": ["{{baseUrl}}"], "path": ["news", "personalized"]}}},
+        {"name": "Get News by Slug", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/news/:slug", "host": ["{{baseUrl}}"], "path": ["news", ":slug"], "variable": [{"key": "slug", "value": "example-news-slug"}]}}},
+        {"name": "Create News (Admin)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"title\": {\"en\": \"Breaking News Title\"},\n  \"description\": {\"en\": \"Short description\"},\n  \"content\": {\"en\": \"Full content...\"},\n  \"category\": \"technology\",\n  \"tags\": [\"tech\"],\n  \"isPublished\": true\n}"}, "url": {"raw": "{{baseUrl}}/news", "host": ["{{baseUrl}}"], "path": ["news"]}}},
+        {"name": "Update News (Admin)", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"title\": {\"en\": \"Updated Title\"}\n}"}, "url": {"raw": "{{baseUrl}}/news/:id", "host": ["{{baseUrl}}"], "path": ["news", ":id"], "variable": [{"key": "id", "value": "news_id_here"}]}}},
+        {"name": "Delete News (Admin)", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/news/:id", "host": ["{{baseUrl}}"], "path": ["news", ":id"], "variable": [{"key": "id", "value": "news_id_here"}]}}},
+        {"name": "Add Comment (User)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"content\": \"Great article!\"\n}"}, "url": {"raw": "{{baseUrl}}/news/:id/comments", "host": ["{{baseUrl}}"], "path": ["news", ":id", "comments"], "variable": [{"key": "id", "value": "news_id_here"}]}}},
+        {"name": "Like News", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/news/:id/like", "host": ["{{baseUrl}}"], "path": ["news", ":id", "like"], "variable": [{"key": "id", "value": "news_id_here"}]}}}
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {"name": "Get Profile", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/users/profile", "host": ["{{baseUrl}}"], "path": ["users", "profile"]}}},
+        {"name": "Update Profile", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"bio\": \"Updated bio\"\n}"}, "url": {"raw": "{{baseUrl}}/users/profile", "host": ["{{baseUrl}}"], "path": ["users", "profile"]}}},
+        {"name": "Get Bookmarks", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/users/bookmarks", "host": ["{{baseUrl}}"], "path": ["users", "bookmarks"]}}},
+        {"name": "Add Bookmark", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/users/bookmarks/:newsId", "host": ["{{baseUrl}}"], "path": ["users", "bookmarks", ":newsId"], "variable": [{"key": "newsId", "value": "news_id_here"}]}}},
+        {"name": "Remove Bookmark", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/users/bookmarks/:newsId", "host": ["{{baseUrl}}"], "path": ["users", "bookmarks", ":newsId"], "variable": [{"key": "newsId", "value": "news_id_here"}]}}},
+        {"name": "Get History", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/users/history", "host": ["{{baseUrl}}"], "path": ["users", "history"]}}},
+        {"name": "Add To History", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/users/history/:newsId", "host": ["{{baseUrl}}"], "path": ["users", "history", ":newsId"], "variable": [{"key": "newsId", "value": "news_id_here"}]}}},
+        {"name": "Clear History", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/users/history", "host": ["{{baseUrl}}"], "path": ["users", "history"]}}}
+      ]
+    },
+    {
+      "name": "Timelines",
+      "item": [
+        {"name": "Get All Timelines", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/timelines", "host": ["{{baseUrl}}"], "path": ["timelines"]}}},
+        {"name": "Get Timeline By TopicId", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/timelines/:topicId", "host": ["{{baseUrl}}"], "path": ["timelines", ":topicId"], "variable": [{"key": "topicId", "value": "8th-pay-commission"}]}}},
+        {"name": "Create Timeline (Admin)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"topicId\": \"8th-pay-commission\",\n  \"topicName\": \"8th Pay Commission\"\n}"}, "url": {"raw": "{{baseUrl}}/timelines", "host": ["{{baseUrl}}"], "path": ["timelines"]}}},
+        {"name": "Add Event (Admin)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"date\": \"2025-01-01\",\n  \"title\": \"Event title\",\n  \"description\": \"Event details\"\n}"}, "url": {"raw": "{{baseUrl}}/timelines/:id/events", "host": ["{{baseUrl}}"], "path": ["timelines", ":id", "events"], "variable": [{"key": "id", "value": "timeline_id_here"}]}}}
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {"name": "Get Subscriptions", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/subscriptions", "host": ["{{baseUrl}}"], "path": ["subscriptions"]}}},
+        {"name": "Create Subscription", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"type\": \"daily\",\n  \"categories\": [\"technology\"]\n}"}, "url": {"raw": "{{baseUrl}}/subscriptions", "host": ["{{baseUrl}}"], "path": ["subscriptions"]}}},
+        {"name": "Update Subscription", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"type\": \"weekly\"\n}"}, "url": {"raw": "{{baseUrl}}/subscriptions/:id", "host": ["{{baseUrl}}"], "path": ["subscriptions", ":id"], "variable": [{"key": "id", "value": "sub_id_here"}]}}},
+        {"name": "Delete Subscription", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/subscriptions/:id", "host": ["{{baseUrl}}"], "path": ["subscriptions", ":id"], "variable": [{"key": "id", "value": "sub_id_here"}]}}},
+        {"name": "Get Subscription Feed", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/subscriptions/feed", "host": ["{{baseUrl}}"], "path": ["subscriptions", "feed"]}}}
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {"name": "Track Event", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"newsId\": \"news_id_here\",\n  \"event\": \"view\",\n  \"readTime\": 45\n}"}, "url": {"raw": "{{baseUrl}}/analytics/track", "host": ["{{baseUrl}}"], "path": ["analytics", "track"]}}},
+        {"name": "Get Dashboard (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/analytics/dashboard", "host": ["{{baseUrl}}"], "path": ["analytics", "dashboard"]}}},
+        {"name": "Get News Analytics (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/analytics/news/:newsId", "host": ["{{baseUrl}}"], "path": ["analytics", "news", ":newsId"], "variable": [{"key": "newsId", "value": "news_id_here"}]}}}
+      ]
+    },
+    {
+      "name": "AI",
+      "item": [
+        {"name": "Get Summary", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/ai/summary/:slug?language=en&sentences=3", "host": ["{{baseUrl}}"], "path": ["ai", "summary", ":slug"], "query": [{"key": "language", "value": "en"}, {"key": "sentences", "value": "3"}], "variable": [{"key": "slug", "value": "example-news-slug"}]}}}
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {"name": "Get Dashboard Stats", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/stats", "host": ["{{baseUrl}}"], "path": ["admin", "stats"]}}},
+        {"name": "Get All Articles (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/articles", "host": ["{{baseUrl}}"], "path": ["admin", "articles"]}}},
+        {"name": "Create Article (Admin)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"title\": \"Admin Article\"\n}"}, "url": {"raw": "{{baseUrl}}/admin/articles", "host": ["{{baseUrl}}"], "path": ["admin", "articles"]}}},
+        {"name": "Get Featured Articles (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/articles/featured", "host": ["{{baseUrl}}"], "path": ["admin", "articles", "featured"]}}},
+        {"name": "Update Article (Admin)", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"title\": \"Updated Admin Article\"\n}"}, "url": {"raw": "{{baseUrl}}/admin/articles/:id", "host": ["{{baseUrl}}"], "path": ["admin", "articles", ":id"], "variable": [{"key": "id", "value": "article_id_here"}]}}},
+        {"name": "Delete Article (Admin)", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/articles/:id", "host": ["{{baseUrl}}"], "path": ["admin", "articles", ":id"], "variable": [{"key": "id", "value": "article_id_here"}]}}},
+        {"name": "Toggle Featured (Admin)", "request": {"method": "PATCH", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/articles/:id/featured", "host": ["{{baseUrl}}"], "path": ["admin", "articles", ":id", "featured"], "variable": [{"key": "id", "value": "article_id_here"}]}}},
+        {"name": "Get All Users (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/users", "host": ["{{baseUrl}}"], "path": ["admin", "users"]}}},
+        {"name": "Update User Role (Admin)", "request": {"method": "PATCH", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"role\": \"admin\"\n}"}, "url": {"raw": "{{baseUrl}}/admin/users/:id/role", "host": ["{{baseUrl}}"], "path": ["admin", "users", ":id", "role"], "variable": [{"key": "id", "value": "user_id_here"}]}}},
+        {"name": "Delete User (Admin)", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/users/:id", "host": ["{{baseUrl}}"], "path": ["admin", "users", ":id"], "variable": [{"key": "id", "value": "user_id_here"}]}}},
+        {"name": "Get All Timelines (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/timelines", "host": ["{{baseUrl}}"], "path": ["admin", "timelines"]}}},
+        {"name": "Create Timeline (Admin)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"topicId\": \"topic-1\"\n}"}, "url": {"raw": "{{baseUrl}}/admin/timelines", "host": ["{{baseUrl}}"], "path": ["admin", "timelines"]}}},
+        {"name": "Update Timeline (Admin)", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/timelines/:id", "host": ["{{baseUrl}}"], "path": ["admin", "timelines", ":id"], "variable": [{"key": "id", "value": "timeline_id_here"}]}}},
+        {"name": "Delete Timeline (Admin)", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/timelines/:id", "host": ["{{baseUrl}}"], "path": ["admin", "timelines", ":id"], "variable": [{"key": "id", "value": "timeline_id_here"}]}}},
+        {"name": "Get Analytics Overview (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/analytics/overview", "host": ["{{baseUrl}}"], "path": ["admin", "analytics", "overview"]}}},
+        {"name": "Clear Cache (Admin)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/cache/clear", "host": ["{{baseUrl}}"], "path": ["admin", "cache", "clear"]}}},
+        {"name": "Export Data (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/admin/export/:type", "host": ["{{baseUrl}}"], "path": ["admin", "export", ":type"], "variable": [{"key": "type", "value": "csv"}]}}}
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {"name": "Get All Categories", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/categories", "host": ["{{baseUrl}}"], "path": ["categories"]}}},
+        {"name": "Get Category By Slug", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/categories/:slug", "host": ["{{baseUrl}}"], "path": ["categories", ":slug"], "variable": [{"key": "slug", "value": "world"}]}}},
+        {"name": "Get Category Count", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/categories/:id/count", "host": ["{{baseUrl}}"], "path": ["categories", ":id", "count"], "variable": [{"key": "id", "value": "category_id_here"}]}}},
+        {"name": "Create Category (Admin)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"New Category\",\n  \"slug\": \"new-category\"\n}"}, "url": {"raw": "{{baseUrl}}/categories", "host": ["{{baseUrl}}"], "path": ["categories"]}}},
+        {"name": "Update Category (Admin)", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/categories/:id", "host": ["{{baseUrl}}"], "path": ["categories", ":id"], "variable": [{"key": "id", "value": "category_id_here"}]}}},
+        {"name": "Delete Category (Admin)", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/categories/:id", "host": ["{{baseUrl}}"], "path": ["categories", ":id"], "variable": [{"key": "id", "value": "category_id_here"}]}}}
+      ]
+    },
+    {
+      "name": "Tags",
+      "item": [
+        {"name": "Get All Tags", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/tags", "host": ["{{baseUrl}}"], "path": ["tags"]}}},
+        {"name": "Get Tag By Slug", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/tags/:slug", "host": ["{{baseUrl}}"], "path": ["tags", ":slug"], "variable": [{"key": "slug", "value": "tech"}]}}},
+        {"name": "Create Tag (Admin)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"New Tag\",\n  \"slug\": \"new-tag\"\n}"}, "url": {"raw": "{{baseUrl}}/tags", "host": ["{{baseUrl}}"], "path": ["tags"]}}},
+        {"name": "Update Tag (Admin)", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/tags/:id", "host": ["{{baseUrl}}"], "path": ["tags", ":id"], "variable": [{"key": "id", "value": "tag_id_here"}]}}},
+        {"name": "Delete Tag (Admin)", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/tags/:id", "host": ["{{baseUrl}}"], "path": ["tags", ":id"], "variable": [{"key": "id", "value": "tag_id_here"}]}}},
+        {"name": "Increment Tag Usage", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/tags/:id/increment", "host": ["{{baseUrl}}"], "path": ["tags", ":id", "increment"], "variable": [{"key": "id", "value": "tag_id_here"}]}}}
+      ]
+    },
+    {
+      "name": "Logs",
+      "item": [
+        {"name": "Get All Logs (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/logs", "host": ["{{baseUrl}}"], "path": ["logs"]}}},
+        {"name": "Get Log Stats (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/logs/stats", "host": ["{{baseUrl}}"], "path": ["logs", "stats"]}}},
+        {"name": "Get Log By Id (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/logs/:id", "host": ["{{baseUrl}}"], "path": ["logs", ":id"], "variable": [{"key": "id", "value": "log_id_here"}]}}},
+        {"name": "Create Log (Admin)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"message\": \"Test log\"\n}"}, "url": {"raw": "{{baseUrl}}/logs", "host": ["{{baseUrl}}"], "path": ["logs"]}}},
+        {"name": "Cleanup Logs (Admin)", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/logs/cleanup", "host": ["{{baseUrl}}"], "path": ["logs", "cleanup"]}}}
+      ]
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {"name": "Get SEO Settings", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/settings/seo", "host": ["{{baseUrl}}"], "path": ["settings", "seo"]}}},
+        {"name": "Get Setting By Key", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/settings/:key", "host": ["{{baseUrl}}"], "path": ["settings", ":key"], "variable": [{"key": "key", "value": "site_title"}]}}},
+        {"name": "Get All Settings (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/settings", "host": ["{{baseUrl}}"], "path": ["settings"]}}},
+        {"name": "Get Notification Settings (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/settings/notifications", "host": ["{{baseUrl}}"], "path": ["settings", "notifications"]}}},
+        {"name": "Update Setting (Admin)", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"value\": \"New Value\"\n}"}, "url": {"raw": "{{baseUrl}}/settings/:key", "host": ["{{baseUrl}}"], "path": ["settings", ":key"], "variable": [{"key": "key", "value": "site_title"}]}}},
+        {"name": "Bulk Update Settings (Admin)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "[\n  { \"key\": \"site_title\", \"value\": \"My Site\" }\n]"}, "url": {"raw": "{{baseUrl}}/settings/bulk", "host": ["{{baseUrl}}"], "path": ["settings", "bulk"]}}},
+        {"name": "Delete Setting (Admin)", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/settings/:key", "host": ["{{baseUrl}}"], "path": ["settings", ":key"], "variable": [{"key": "key", "value": "deprecated_key"}]}}}
+      ]
+    },
+    {
+      "name": "Traffic",
+      "item": [
+        {"name": "Record Page View", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"url\": \"/news/example\",\n  \"referrer\": \"https://google.com\"\n}"}, "url": {"raw": "{{baseUrl}}/traffic/pageview", "host": ["{{baseUrl}}"], "path": ["traffic", "pageview"]}}},
+        {"name": "Get Traffic Analytics (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/traffic/traffic", "host": ["{{baseUrl}}"], "path": ["traffic", "traffic"]}}},
+        {"name": "Get Article Performance (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/traffic/articles", "host": ["{{baseUrl}}"], "path": ["traffic", "articles"]}}},
+        {"name": "Export Traffic Analytics (Admin)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/traffic/export", "host": ["{{baseUrl}}"], "path": ["traffic", "export"]}}}
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {"name": "Get Reviews For News", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/reviews/news/:newsId", "host": ["{{baseUrl}}"], "path": ["reviews", "news", ":newsId"], "variable": [{"key": "newsId", "value": "news_id_here"}]}}},
+        {"name": "Get Reviews For User", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/reviews/user/:userId", "host": ["{{baseUrl}}"], "path": ["reviews", "user", ":userId"], "variable": [{"key": "userId", "value": "user_id_here"}]}}},
+        {"name": "Get Review Stats", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/reviews/stats/:newsId", "host": ["{{baseUrl}}"], "path": ["reviews", "stats", ":newsId"], "variable": [{"key": "newsId", "value": "news_id_here"}]}}},
+        {"name": "Create Review (User)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"newsId\": \"news_id_here\",\n  \"rating\": 5,\n  \"comment\": \"Nice article\"\n}"}, "url": {"raw": "{{baseUrl}}/reviews", "host": ["{{baseUrl}}"], "path": ["reviews"]}}},
+        {"name": "Update Review (User)", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"comment\": \"Updated comment\"\n}"}, "url": {"raw": "{{baseUrl}}/reviews/:id", "host": ["{{baseUrl}}"], "path": ["reviews", ":id"], "variable": [{"key": "id", "value": "review_id_here"}]}}},
+        {"name": "Delete Review (User)", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/reviews/:id", "host": ["{{baseUrl}}"], "path": ["reviews", ":id"], "variable": [{"key": "id", "value": "review_id_here"}]}}},
+        {"name": "Like Review (User)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": {"raw": "{{baseUrl}}/reviews/:id/like", "host": ["{{baseUrl}}"], "path": ["reviews", ":id", "like"], "variable": [{"key": "id", "value": "review_id_here"}]}}}
+      ]
+    }
+  ]
+}
